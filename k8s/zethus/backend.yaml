@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zethus-backend
+  namespace: zethus
+spec:
+  replicas: 1
+  # Two pods must not write to the same SQLite file.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: zethus-backend
+  template:
+    metadata:
+      labels:
+        app: zethus-backend
+    spec:
+      # The database file is on the disk of this VM.
+      nodeSelector:
+        kubernetes.io/hostname: alpha
+      automountServiceAccountToken: false
+      initContainers:
+        - name: prepare-database
+          image: ghcr.io/sapienfrom2000s/zethus-backend:251683b09a1833e9fadea720f4a75390b1909646
+          command: ["sh", "-c", "alembic upgrade head && python scripts/load_context.py"]
+          env:
+            - name: ZETHUS_DB_PATH
+              value: /db/zethus.sqlite3
+          volumeMounts:
+            - name: db
+              mountPath: /db
+      containers:
+        - name: backend
+          image: ghcr.io/sapienfrom2000s/zethus-backend:251683b09a1833e9fadea720f4a75390b1909646
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ZETHUS_DB_PATH
+              value: /db/zethus.sqlite3
+            - name: LOKI_URL
+              value: http://loki.observability:3100
+          envFrom:
+            - secretRef:
+                name: zethus
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: db
+              mountPath: /db
+      volumes:
+        - name: db
+          hostPath:
+            path: /var/lib/zethus
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zethus-backend
+  namespace: zethus
+spec:
+  selector:
+    app: zethus-backend
+  ports:
+    - port: 8080
