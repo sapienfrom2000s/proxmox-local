@@ -1,8 +1,7 @@
 # Proxmox Local Homelab
 
 A Kubernetes homelab on one HP Mini PC. The machine runs Proxmox VE, and the
-cluster runs on three Debian 13 virtual machines. Everything is set up with
-code.
+cluster runs on three Debian 13 virtual machines.
 
 ## Architecture Overview
 
