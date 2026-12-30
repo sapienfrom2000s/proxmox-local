@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zethus-web
+  namespace: zethus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zethus-web
+  template:
+    metadata:
+      labels:
+        app: zethus-web
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: web
+          image: ghcr.io/sapienfrom2000s/zethus-web:251683b09a1833e9fadea720f4a75390b1909646
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zethus-web
+  namespace: zethus
+spec:
+  selector:
+    app: zethus-web
+  ports:
+    - port: 80
+---
+# Lets the route in the gateway namespace send traffic to zethus-web.
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-gateway
+  namespace: zethus
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: gateway
+  to:
+    - group: ""
+      kind: Service
+      name: zethus-web

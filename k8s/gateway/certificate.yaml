@@ -12,6 +12,7 @@ spec:
     - "*.home"
     - "home"
     - "grafana.home"
+    - "zethus.home"
   issuerRef:
     name: ca-issuer
     kind: ClusterIssuer
