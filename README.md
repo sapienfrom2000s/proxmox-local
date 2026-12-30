@@ -55,37 +55,3 @@ network:
   +---------------+             +---------------+             +---------------+
   =============================================================================
 ```
-
----
-
-## 📁 Repository Structure
-
-```text
-├── .agents/               # Agent configuration, rules, and skills
-├── code/                  # All project code
-│   ├── ansible/           # Ansible playbooks and inventory
-│   ├── app/               # Flask API application
-│   │   └── api/           # Flask app with routes and config
-│   ├── iac/               # Infrastructure as Code (OpenTofu, etc.)
-│   └── k8s/               # Kubernetes configs (MetalLB, experiments, etc.)
-├── docs/
-│   ├── ROADMAP.md         # The master checklist of phases and project milestones
-│   ├── WHAT_IS_DONE.md    # Detailed log of implemented configurations and decisions
-│   └── POST_STEP_CHECKLIST.md # Conceptual validation and learning verification
-├── knowledge/             # Personal comprehension tracking
-│   └── ansible/           # Ansible learnings and examples
-├── README.md              # This file
-```
-
----
-
-## 🧭 Roadmap & Documentation
-
-To see our current progress, please refer to the following documents:
-
-- **Project Roadmap & Tasks**: Refer to [ROADMAP.md](docs/ROADMAP.md) to check
-  what phases are planned and what tasks are currently active.
-- **Completed Implementations**: Review [WHAT_IS_DONE.md](docs/WHAT_IS_DONE.md)
-  for concrete details and configurations of completed tasks.
-- **Knowledge Tracking**: Browse [knowledge/](knowledge/) for personal
-  comprehension logs of each technology used in this project.
