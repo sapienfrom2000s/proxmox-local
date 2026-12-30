@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 800" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328">
+  <title>Architecture of the homelab</title>
+  <rect width="980" height="800" fill="#ffffff"/>
+
+  <!-- home network -->
+  <rect x="605" y="20" width="300" height="70" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="755" y="50" font-weight="bold">Home router</text>
+    <text x="755" y="74">192.168.1.1</text>
+  </g>
+
+  <!-- physical machine -->
+  <rect x="30" y="130" width="920" height="650" rx="12" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+  <text x="55" y="162"><tspan font-weight="bold">HP Mini PC</tspan> (the physical machine): 12 CPU threads, 16 GB RAM</text>
+
+  <!-- Proxmox -->
+  <rect x="55" y="180" width="870" height="575" rx="12" fill="#fff8f1" stroke="#c8641b" stroke-width="2"/>
+  <text x="80" y="212"><tspan font-weight="bold" fill="#a34c0d">Proxmox VE</tspan> (the host): 192.168.1.9, login as <tspan font-weight="bold">root</tspan></text>
+
+  <!-- network bridge -->
+  <rect x="80" y="235" width="820" height="48" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="490" y="265" text-anchor="middle"><tspan font-weight="bold">vmbr0</tspan>: virtual switch that joins the VMs to the home network</text>
+
+  <!-- Kubernetes -->
+  <rect x="80" y="325" width="820" height="405" rx="12" fill="#f3f7fd" stroke="#4a78b8" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- connections -->
+  <g fill="none" stroke="#1f2328" stroke-width="2">
+    <path d="M755 90 V235"/>
+    <path d="M225 283 V380"/>
+    <path d="M490 283 V380"/>
+    <path d="M755 283 V380"/>
+  </g>
+
+  <!-- virtual machines -->
+  <g fill="#ffffff" stroke="#2c7a44" stroke-width="2">
+    <rect x="105" y="380" width="240" height="135" rx="12"/>
+    <rect x="370" y="380" width="240" height="135" rx="12"/>
+    <rect x="635" y="380" width="240" height="135" rx="12"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="225" y="412" font-weight="bold" font-size="20">cp</text>
+    <text x="225" y="438">control plane</text>
+    <text x="225" y="464">192.168.1.10</text>
+    <text x="225" y="490">4 CPU, 4 GB RAM</text>
+    <text x="490" y="412" font-weight="bold" font-size="20">alpha</text>
+    <text x="490" y="438">worker</text>
+    <text x="490" y="464">192.168.1.11</text>
+    <text x="490" y="490">2 CPU, 3 GB RAM</text>
+    <text x="755" y="412" font-weight="bold" font-size="20">beta</text>
+    <text x="755" y="438">worker</text>
+    <text x="755" y="464">192.168.1.12</text>
+    <text x="755" y="490">2 CPU, 3 GB RAM</text>
+  </g>
+  <text x="490" y="545" text-anchor="middle">Virtual machines with Debian 13, login as <tspan font-weight="bold">debian</tspan> with an SSH key</text>
+
+  <!-- services -->
+  <text x="105" y="595"><tspan font-weight="bold" fill="#2f5b98">Kubernetes cluster</tspan>: runs across the three VMs. Services you can open:</text>
+  <g fill="#ffffff" stroke="#4a78b8" stroke-width="2">
+    <rect x="105" y="612" width="240" height="92" rx="12"/>
+    <rect x="370" y="612" width="240" height="92" rx="12"/>
+    <rect x="635" y="612" width="240" height="92" rx="12"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="225" y="640" font-weight="bold">ArgoCD</text>
+    <text x="225" y="664">argocd.home</text>
+    <text x="225" y="688">192.168.1.201</text>
+    <text x="490" y="640" font-weight="bold">Grafana</text>
+    <text x="490" y="664">grafana.home</text>
+    <text x="490" y="688">192.168.1.203</text>
+    <text x="755" y="640" font-weight="bold">nginx (test page)</text>
+    <text x="755" y="664">nginx.home</text>
+    <text x="755" y="688">192.168.1.200</text>
+  </g>
+</svg>

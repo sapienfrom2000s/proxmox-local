@@ -1,57 +1,27 @@
-# Proxmox Local Homelab: Platform Engineering in a Box
+# Proxmox Local Homelab
 
-A production-style platform engineering homelab built on a single physical HP
-Mini PC running **Proxmox VE**, utilizing **Debian 13** as the base OS for all
-virtual machines.
+A Kubernetes homelab on one HP Mini PC. The machine runs Proxmox VE, and the
+cluster runs on three Debian 13 virtual machines. Everything is set up with
+code.
 
-The goal of this project is to model real-world cloud infrastructure
-patterns—such as Infrastructure as Code (IaC), GitOps, comprehensive
-observability, and chaos resiliency testing—entirely on a single node,
-provisioned declaratively through code rather than manual UI clicks.
+## Architecture Overview
 
----
+A box inside another box runs on it.
 
-## 🛠️ Technology Stack
+![Architecture of the homelab](images/architecture.svg)
 
-| Layer                         | Technology                                                                                                    | Purpose                                                    |
-| :---------------------------- | :------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------- |
-| **Hypervisor**                | [Proxmox VE](https://www.proxmox.com/)                                                                        | Bare-metal virtualization platform                         |
-| **Base OS**                   | [Debian 13](https://www.debian.org/)                                                                          | Light, clean Cloud-Init VM images                          |
-| **Infrastructure as Code**    | [OpenTofu](https://opentofu.org/)                                                                             | Open-source fork of Terraform for VM lifecycle management  |
-| **Configuration Management**  | [Ansible](https://www.ansible.com/)                                                                           | VM post-provisioning, hardening, and package installation  |
-| **Secrets Management**        | [Doppler](https://www.doppler.com/)                                                                           | Centralized secrets management with runtime injection      |
-| **Networking & Routing**      | Linux Bridges, [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html), [MetalLB](https://metallb.universe.tf/) | Reverse proxy, local `*.home` DNS, bare-metal LoadBalancer |
-| **TLS Certificates**          | [cert-manager](https://cert-manager.io/)                                                                      | In-cluster CA, auto-issued `*.home` wildcard certs         |
-| **Container Orchestration**   | [Kubernetes](https://kubernetes.io/)                                                                          | Container orchestration (1x Control Plane, 2x Workers)     |
-| **GitOps Engine**             | [ArgoCD](https://argoproj.github.io/cd/)                                                                      | Continuous delivery and sync tool                          |
-| **Observability & Telemetry** | Prometheus & Grafana                                                                                          | Telemetry collection, system metrics, and dashboarding     |
+## Technology Stack
 
----
-
-## 🌐 Architecture Overview
-
-All VMs are attached directly to the host bridge and receive IPs from the home
-network:
-
-```text
-                      +-----------------------------------+
-                      |        WAN / Home Network         |
-                      |     [Physical Router / DHCP]      |
-                      +-----------------+-----------------+
-                                        |
-  ============================= Host / Proxmox VE =============================
-                                        |
-                                +-------v-------+
-                                |     vmbr0     | (Public Bridge)
-                                +-------+-------+
-                                        |
-          +-----------------------------+-----------------------------+
-          |                             |                             |
-  +-------v-------+             +-------v-------+             +-------v-------+
-  |    K8s CP     |             |  K8s Worker 1 |             |  K8s Worker 2 |
-  | (Control      |             |               |             |               |
-  |  Plane)       |             |               |             |               |
-  | 192.168.1.10  |             | 192.168.1.11  |             | 192.168.1.12  |
-  +---------------+             +---------------+             +---------------+
-  =============================================================================
-```
+| Layer                    | Technology                                                                                                   | Purpose                                   |
+| :----------------------- | :----------------------------------------------------------------------------------------------------------- | :---------------------------------------- |
+| Hypervisor               | [Proxmox VE](https://www.proxmox.com/)                                                                       | Runs the virtual machines                 |
+| Base OS                  | [Debian 13](https://www.debian.org/)                                                                         | Operating system of the virtual machines  |
+| Infrastructure as Code   | [OpenTofu](https://opentofu.org/)                                                                            | Creates the virtual machines              |
+| Configuration Management | [Ansible](https://www.ansible.com/)                                                                          | Installs packages and sets up Kubernetes  |
+| Secrets Management       | [Doppler](https://www.doppler.com/)                                                                          | Stores the secrets                        |
+| Networking               | [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html), [MetalLB](https://metallb.universe.tf/)               | `*.home` names and IPs for services       |
+| Gateway                  | [Envoy Gateway](https://gateway.envoyproxy.io/)                                                              | Sends HTTPS requests to the right service |
+| TLS Certificates         | [cert-manager](https://cert-manager.io/)                                                                     | Creates the certificates for `*.home`     |
+| Container Orchestration  | [Kubernetes](https://kubernetes.io/)                                                                         | One control plane and two workers         |
+| GitOps                   | [ArgoCD](https://argoproj.github.io/cd/)                                                                     | Installs apps from this repo              |
+| Observability            | [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/), [Loki](https://grafana.com/oss/loki/) | Metrics, dashboards and logs              |
