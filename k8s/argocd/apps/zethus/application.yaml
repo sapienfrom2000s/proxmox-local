@@ -15,5 +15,8 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    # The Doppler operator may not be ready at the first try.
+    retry:
+      limit: 10
     syncOptions:
       - CreateNamespace=true

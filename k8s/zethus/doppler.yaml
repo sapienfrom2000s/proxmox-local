@@ -1,0 +1,13 @@
+# The Doppler operator copies the secrets from Doppler to the secret "zethus".
+apiVersion: secrets.doppler.com/v1alpha1
+kind: DopplerSecret
+metadata:
+  name: zethus
+  namespace: zethus
+spec:
+  tokenSecret:
+    name: doppler-token
+  managedSecret:
+    name: zethus
+    namespace: zethus
+    type: Opaque

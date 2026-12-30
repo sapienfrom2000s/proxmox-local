@@ -3,6 +3,9 @@ kind: Deployment
 metadata:
   name: zethus-backend
   namespace: zethus
+  annotations:
+    # Restart the back end when a secret changes in Doppler.
+    secrets.doppler.com/reload: "true"
 spec:
   replicas: 1
   selector:
