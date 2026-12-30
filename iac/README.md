@@ -2,6 +2,8 @@
 
 OpenTofu configurations for provisioning VMs on Proxmox VE.
 
+![How OpenTofu creates the VMs](../images/opentofu.svg)
+
 ---
 
 ## VM Specifications

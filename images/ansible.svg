@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 676" role="img"><title>How Ansible sets up the machines</title><desc>Three inputs go into Ansible on your computer. Ansible logs in over SSH and runs playbooks. The first three run in order and build the Kubernetes cluster; the last two are separate. Each playbook points to the machines it runs on. Purple is Ansible and its playbooks, teal is the machines, gray is the input files.</desc>
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .th { font-size: 14px; font-weight: bold; }
+  .ts { font-size: 12px; }
+  .arr { stroke: #1f2328; stroke-width: 1.5; }
+  .c-gray rect { fill: #f6f8fa; stroke: #1f2328; }
+  .c-purple rect { fill: #f3eefb; stroke: #7a4fb5; }
+  .c-teal rect { fill: #e1f5ee; stroke: #0f6e56; }
+  .c-amber rect { fill: #fff8f1; stroke: #c8641b; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1 L8 5 L2 9" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect width="680" height="676" fill="#ffffff"/>
+<g class="c-gray">
+  <rect x="40" y="40" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="130" y="58" text-anchor="middle" dominant-baseline="central">inventory.ini</text>
+  <text class="ts" x="130" y="78" text-anchor="middle" dominant-baseline="central">Machines and their IPs</text>
+</g>
+<g class="c-gray">
+  <rect x="250" y="40" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="58" text-anchor="middle" dominant-baseline="central">playbooks/</text>
+  <text class="ts" x="340" y="78" text-anchor="middle" dominant-baseline="central">Steps to run</text>
+</g>
+<g class="c-gray">
+  <rect x="460" y="40" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="550" y="58" text-anchor="middle" dominant-baseline="central">ansible.cfg</text>
+  <text class="ts" x="550" y="78" text-anchor="middle" dominant-baseline="central">Default settings</text>
+</g>
+<line x1="130" y1="96" x2="130" y2="144" class="arr" marker-end="url(#arrow)"/>
+<line x1="340" y1="96" x2="340" y2="144" class="arr" marker-end="url(#arrow)"/>
+<line x1="550" y1="96" x2="550" y2="144" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+  <rect x="40" y="150" width="600" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="168" text-anchor="middle" dominant-baseline="central">Ansible (on your computer)</text>
+  <text class="ts" x="340" y="188" text-anchor="middle" dominant-baseline="central">Logs in over SSH</text>
+</g>
+<line x1="205" y1="206" x2="205" y2="254" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+  <rect x="40" y="260" width="330" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="205" y="278" text-anchor="middle" dominant-baseline="central">prerequisites.yml</text>
+  <text class="ts" x="205" y="298" text-anchor="middle" dominant-baseline="central">Installs containerd and Kubernetes packages</text>
+</g>
+<line x1="370" y1="288" x2="424" y2="288" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="430" y="260" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="278" text-anchor="middle" dominant-baseline="central">cp, alpha, beta</text>
+  <text class="ts" x="535" y="298" text-anchor="middle" dominant-baseline="central">Also the Proxmox host</text>
+</g>
+<line x1="205" y1="316" x2="205" y2="334" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+  <rect x="40" y="340" width="330" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="205" y="358" text-anchor="middle" dominant-baseline="central">control-plane.yml</text>
+  <text class="ts" x="205" y="378" text-anchor="middle" dominant-baseline="central">Creates the cluster and pod network</text>
+</g>
+<line x1="370" y1="368" x2="424" y2="368" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="430" y="340" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="368" text-anchor="middle" dominant-baseline="central">cp</text>
+</g>
+<line x1="205" y1="396" x2="205" y2="414" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+  <rect x="40" y="420" width="330" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="205" y="438" text-anchor="middle" dominant-baseline="central">workers.yml</text>
+  <text class="ts" x="205" y="458" text-anchor="middle" dominant-baseline="central">Joins the workers to the cluster</text>
+</g>
+<line x1="370" y1="448" x2="424" y2="448" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="430" y="420" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="448" text-anchor="middle" dominant-baseline="central">alpha, beta</text>
+</g>
+<g class="c-purple">
+  <rect x="40" y="500" width="330" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="205" y="518" text-anchor="middle" dominant-baseline="central">argocd.yml (separate)</text>
+  <text class="ts" x="205" y="538" text-anchor="middle" dominant-baseline="central">Connects ArgoCD to the GitHub repo</text>
+</g>
+<line x1="370" y1="528" x2="424" y2="528" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="430" y="500" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="528" text-anchor="middle" dominant-baseline="central">cp</text>
+</g>
+<g class="c-purple">
+  <rect x="40" y="580" width="330" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="205" y="598" text-anchor="middle" dominant-baseline="central">dnsmasq.yml (separate)</text>
+  <text class="ts" x="205" y="618" text-anchor="middle" dominant-baseline="central">Installs the DNS server</text>
+</g>
+<line x1="370" y1="608" x2="424" y2="608" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="430" y="580" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="608" text-anchor="middle" dominant-baseline="central">Proxmox host</text>
+</g>
+</svg>
