@@ -5,6 +5,7 @@ metadata:
   name: zethus
   namespace: zethus
 spec:
+  # This token can read only the config "prd" of the Doppler project "zethus".
   tokenSecret:
     name: doppler-token
   managedSecret:
