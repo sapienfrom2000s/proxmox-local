@@ -4,6 +4,8 @@ TLS termination and hostname-based routing for all homelab services.
 
 ## Request flow
 
+![Path from the Mac to Grafana](../../images/request-flow.svg)
+
 ```
   Browser: https://grafana.home
        │

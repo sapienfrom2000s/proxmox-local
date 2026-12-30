@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 920" role="img"><title>Full path from your Mac to Grafana</title><desc>The Mac gets the IP for grafana.home from dnsmasq, then asks every machine who has that IP. Only the MetalLB speaker on beta replies. The Mac sends the packet to beta, where a kube-proxy rule passes it to the Envoy pod, and Envoy passes it to Grafana. The MetalLB controller gave out the IP earlier. Purple is MetalLB, teal is what handles the packet in the cluster, gray is the Mac and dnsmasq.</desc>
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .th { font-size: 14px; font-weight: bold; }
+  .ts { font-size: 12px; }
+  .arr { stroke: #1f2328; stroke-width: 1.5; }
+  .c-gray rect { fill: #f6f8fa; stroke: #1f2328; }
+  .c-purple rect { fill: #f3eefb; stroke: #7a4fb5; }
+  .c-teal rect { fill: #e1f5ee; stroke: #0f6e56; }
+  .c-amber rect { fill: #fff8f1; stroke: #c8641b; }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1 L8 5 L2 9" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect width="680" height="920" fill="#ffffff"/>
+<g class="c-gray">
+  <rect x="40" y="40" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="130" y="58" text-anchor="middle" dominant-baseline="central">Your Mac</text>
+  <text class="ts" x="130" y="78" text-anchor="middle" dominant-baseline="central">Opens grafana.home</text>
+</g>
+<text class="ts" x="325" y="54" text-anchor="middle">IP of grafana.home?</text>
+<line x1="226" y1="68" x2="424" y2="68" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text class="ts" x="325" y="90" text-anchor="middle">192.168.1.203</text>
+<g class="c-gray">
+  <rect x="430" y="40" width="210" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="535" y="58" text-anchor="middle" dominant-baseline="central">dnsmasq</text>
+  <text class="ts" x="535" y="78" text-anchor="middle" dominant-baseline="central">On the Proxmox host</text>
+</g>
+<line x1="130" y1="96" x2="130" y2="130" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray">
+  <rect x="40" y="136" width="600" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="154" text-anchor="middle" dominant-baseline="central">Your Mac asks all machines</text>
+  <text class="ts" x="340" y="174" text-anchor="middle" dominant-baseline="central">Who has 192.168.1.203?</text>
+</g>
+<line x1="130" y1="192" x2="130" y2="250" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="235" y="226" text-anchor="middle">Who has .203?</text>
+<line x1="340" y1="192" x2="340" y2="250" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="425" y="226" text-anchor="middle">Who has .203?</text>
+<line x1="510" y1="192" x2="510" y2="250" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="550" y="226" text-anchor="middle">I do</text>
+<line x1="590" y1="256" x2="590" y2="198" class="arr" marker-end="url(#arrow)"/>
+<g class="c-purple">
+  <rect x="40" y="256" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="130" y="274" text-anchor="middle" dominant-baseline="central">Speaker on cp</text>
+  <text class="ts" x="130" y="294" text-anchor="middle" dominant-baseline="central">No reply</text>
+</g>
+<g class="c-purple">
+  <rect x="250" y="256" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="274" text-anchor="middle" dominant-baseline="central">Speaker on alpha</text>
+  <text class="ts" x="340" y="294" text-anchor="middle" dominant-baseline="central">No reply</text>
+</g>
+<g class="c-purple">
+  <rect x="460" y="256" width="180" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="550" y="274" text-anchor="middle" dominant-baseline="central">Speaker on beta</text>
+  <text class="ts" x="550" y="294" text-anchor="middle" dominant-baseline="central">Send it to beta</text>
+</g>
+<line x1="550" y1="312" x2="550" y2="354" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray">
+  <rect x="40" y="360" width="600" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="378" text-anchor="middle" dominant-baseline="central">Your Mac sends the packet</text>
+  <text class="ts" x="340" y="398" text-anchor="middle" dominant-baseline="central">Only to beta</text>
+</g>
+<line x1="340" y1="416" x2="340" y2="490" class="arr" marker-end="url(#arrow)"/>
+<rect x="40" y="462" width="600" height="214" rx="16" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="th" x="60" y="488">beta</text>
+  <text class="ts" x="60" y="506">192.168.1.12</text>
+<g class="c-teal">
+  <rect x="190" y="496" width="300" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="514" text-anchor="middle" dominant-baseline="central">kube-proxy rule</text>
+  <text class="ts" x="340" y="534" text-anchor="middle" dominant-baseline="central">.203 port 443 goes to Envoy</text>
+</g>
+<line x1="340" y1="552" x2="340" y2="590" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="190" y="596" width="300" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="614" text-anchor="middle" dominant-baseline="central">Envoy pod</text>
+  <text class="ts" x="340" y="634" text-anchor="middle" dominant-baseline="central">Reads the name grafana.home</text>
+</g>
+<line x1="340" y1="652" x2="340" y2="714" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal">
+  <rect x="190" y="720" width="300" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="748" text-anchor="middle" dominant-baseline="central">Grafana pod</text>
+</g>
+<g class="c-purple">
+  <rect x="40" y="824" width="600" height="56" rx="8" stroke-width="1.5"/>
+  <text class="th" x="340" y="842" text-anchor="middle" dominant-baseline="central">MetalLB controller (done earlier, once)</text>
+  <text class="ts" x="340" y="862" text-anchor="middle" dominant-baseline="central">Gave .203 to Envoy</text>
+</g>
+</svg>

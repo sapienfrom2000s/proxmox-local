@@ -2,6 +2,8 @@
 
 Post-provisioning configuration management for the homelab VMs.
 
+![How Ansible sets up the machines](../images/ansible.svg)
+
 ## Structure
 
 ```
