@@ -5,8 +5,6 @@ cluster runs on three Debian 13 virtual machines.
 
 ## Architecture Overview
 
-A box inside another box runs on it.
-
 ![Architecture of the homelab](images/architecture.svg)
 
 ## Technology Stack
