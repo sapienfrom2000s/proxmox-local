@@ -16,7 +16,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: web
-          image: ghcr.io/sapienfrom2000s/zethus-web:e9934afb84a962541044782130d513f90ff99373
+          image: ghcr.io/sapienfrom2000s/zethus-web:21665930b811681468e788e33210c71330b4f8b3
           ports:
             - containerPort: 80
           readinessProbe:
