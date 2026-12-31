@@ -13,11 +13,20 @@ resources:
     memory: 256Mi
 
 rbac:
+  extraClusterRoles:
+    - name: nodes
+      rules:
+        - apiGroups: [""]
+          resources: ["nodes"]
+          verbs: ["get", "list", "watch"]
   extraClusterRoleBindings:
     - name: view
       roleRef:
         name: view
         external: true
+    - name: nodes
+      roleRef:
+        name: nodes
 
 config:
   stateless: true
