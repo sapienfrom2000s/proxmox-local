@@ -5,6 +5,8 @@ metadata:
   namespace: zethus
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: zethus-web
@@ -16,7 +18,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: web
-          image: ghcr.io/sapienfrom2000s/zethus-web:21665930b811681468e788e33210c71330b4f8b3
+          image: ghcr.io/sapienfrom2000s/zethus-web:no-such-tag
           ports:
             - containerPort: 80
           readinessProbe:
