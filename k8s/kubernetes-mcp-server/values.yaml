@@ -1,0 +1,44 @@
+image:
+  version: v0.2.0
+
+ingress:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 64Mi
+  limits:
+    cpu: null
+    memory: 256Mi
+
+rbac:
+  extraClusterRoles:
+    - name: read
+      rules:
+        - apiGroups: [""]
+          resources: ["pods", "events", "namespaces", "nodes", "services"]
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["events.k8s.io"]
+          resources: ["events"]
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["apps"]
+          resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
+          verbs: ["get", "list", "watch"]
+        - apiGroups: ["batch"]
+          resources: ["jobs", "cronjobs"]
+          verbs: ["get", "list", "watch"]
+  extraClusterRoleBindings:
+    - name: read
+      roleRef:
+        name: read
+
+config:
+  stateless: true
+  read_only: true
+  toolsets: ["core"]
+  disabled_tools:
+    - pods_log
+    - nodes_log
+    - nodes_stats_summary
+    - projects_list
