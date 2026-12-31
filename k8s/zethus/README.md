@@ -28,5 +28,5 @@ doppler configs tokens create cluster --project zethus --config prd --plain |
 ## Add a user
 
 ```bash
-kubectl -n zethus exec -it deploy/zethus-backend -- python -m zethus.add_user <email>
+kubectl -n zethus exec -it deploy/zethus-backend -- python scripts/add_user.py <email>
 ```
