@@ -46,6 +46,8 @@ spec:
               value: postgresql+psycopg://zethus:$(POSTGRES_PASSWORD)@zethus-postgres:5432/zethus
             - name: LOKI_URL
               value: http://loki.observability:3100
+            - name: MCP_URL
+              value: http://kubernetes-mcp-server.mcp:8080/mcp
           envFrom:
             - secretRef:
                 name: zethus
