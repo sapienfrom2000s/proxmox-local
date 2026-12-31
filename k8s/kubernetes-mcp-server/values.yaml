@@ -13,25 +13,11 @@ resources:
     memory: 256Mi
 
 rbac:
-  extraClusterRoles:
-    - name: read
-      rules:
-        - apiGroups: [""]
-          resources: ["pods", "events", "namespaces", "nodes", "services"]
-          verbs: ["get", "list", "watch"]
-        - apiGroups: ["events.k8s.io"]
-          resources: ["events"]
-          verbs: ["get", "list", "watch"]
-        - apiGroups: ["apps"]
-          resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
-          verbs: ["get", "list", "watch"]
-        - apiGroups: ["batch"]
-          resources: ["jobs", "cronjobs"]
-          verbs: ["get", "list", "watch"]
   extraClusterRoleBindings:
-    - name: read
+    - name: view
       roleRef:
-        name: read
+        name: view
+        external: true
 
 config:
   stateless: true
