@@ -29,6 +29,8 @@ spec:
                   key: POSTGRES_PASSWORD
             - name: ZETHUS_DATABASE_URL
               value: postgresql+psycopg://zethus:$(POSTGRES_PASSWORD)@zethus-postgres:5432/zethus
+            - name: ZETHUS_DATA_DIR
+              value: data/zethus
       containers:
         - name: backend
           image: ghcr.io/sapienfrom2000s/zethus-backend:e9934afb84a962541044782130d513f90ff99373
