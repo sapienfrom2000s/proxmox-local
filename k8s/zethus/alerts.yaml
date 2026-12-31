@@ -1,0 +1,36 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: zethus
+  namespace: zethus
+  labels:
+    # Prometheus reads only the rules that have this label.
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: zethus
+      rules:
+        - alert: ZethusWebDown
+          expr: kube_deployment_status_replicas_available{namespace="zethus", deployment="zethus-web"} == 0
+          for: 2m
+          labels:
+            service: zethus-web
+            severity: critical
+          annotations:
+            description: No zethus-web pod has been available for 2 minutes.
+        - alert: ZethusBackendDown
+          expr: kube_deployment_status_replicas_available{namespace="zethus", deployment="zethus-backend"} == 0
+          for: 2m
+          labels:
+            service: zethus-backend
+            severity: critical
+          annotations:
+            description: No zethus-backend pod has been available for 2 minutes.
+        - alert: ZethusPostgresDown
+          expr: kube_statefulset_status_replicas_ready{namespace="zethus", statefulset="zethus-postgres"} == 0
+          for: 2m
+          labels:
+            service: zethus-postgres
+            severity: critical
+          annotations:
+            description: No zethus-postgres pod has been ready for 2 minutes.
