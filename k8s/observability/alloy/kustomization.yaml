@@ -1,0 +1,8 @@
+namespace: observability
+resources:
+  - alloy.yaml
+# The name of the ConfigMap changes with its content, so a new config restarts the pods.
+configMapGenerator:
+  - name: alloy
+    files:
+      - config.alloy
