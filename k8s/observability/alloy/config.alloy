@@ -1,0 +1,61 @@
+// These parts listen only on 127.0.0.1, so Prometheus cannot read them from another VM.
+// Alloy runs on every VM, reads them there and sends the metrics to Prometheus.
+// The job names must stay the same as in the built-in alert rules.
+
+// These run only on the VM cp.
+discovery.relabel "etcd" {
+  targets = [{"__address__" = "127.0.0.1:2381", "job" = "kube-etcd", "instance" = constants.hostname}]
+
+  rule {
+    source_labels = ["instance"]
+    regex         = "cp"
+    action        = "keep"
+  }
+}
+
+discovery.relabel "control_plane" {
+  targets = [
+    {"__address__" = "127.0.0.1:10259", "job" = "kube-scheduler", "instance" = constants.hostname},
+    {"__address__" = "127.0.0.1:10257", "job" = "kube-controller-manager", "instance" = constants.hostname},
+  ]
+
+  rule {
+    source_labels = ["instance"]
+    regex         = "cp"
+    action        = "keep"
+  }
+}
+
+prometheus.scrape "etcd" {
+  targets         = discovery.relabel.etcd.output
+  scrape_interval = "30s"
+  forward_to      = [prometheus.remote_write.default.receiver]
+}
+
+prometheus.scrape "control_plane" {
+  targets           = discovery.relabel.control_plane.output
+  scrape_interval   = "30s"
+  scheme            = "https"
+  bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+  forward_to        = [prometheus.remote_write.default.receiver]
+
+  // They use a certificate that they made themselves.
+  tls_config {
+    insecure_skip_verify = true
+  }
+}
+
+// This runs on every VM.
+prometheus.scrape "kube_proxy" {
+  targets         = [{"__address__" = "127.0.0.1:10249", "job" = "kube-proxy", "instance" = constants.hostname}]
+  scrape_interval = "30s"
+  forward_to      = [prometheus.remote_write.default.receiver]
+}
+
+prometheus.remote_write "default" {
+  external_labels = {namespace = "kube-system"}
+
+  endpoint {
+    url = "http://kube-prometheus-stack-prometheus.observability:9090/api/v1/write"
+  }
+}

@@ -16,5 +16,20 @@ prometheus:
   service:
     type: ClusterIP
   prometheusSpec:
+    # Alloy sends metrics to Prometheus.
+    enableRemoteWriteReceiver: true
     storageSpec:
       emptyDir: {}
+# Alloy reads these four, because Prometheus cannot reach them.
+kubeEtcd:
+  serviceMonitor:
+    enabled: false
+kubeScheduler:
+  serviceMonitor:
+    enabled: false
+kubeControllerManager:
+  serviceMonitor:
+    enabled: false
+kubeProxy:
+  serviceMonitor:
+    enabled: false
