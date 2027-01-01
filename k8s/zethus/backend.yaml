@@ -20,7 +20,13 @@ spec:
       initContainers:
         - name: prepare-database
           image: ghcr.io/sapienfrom2000s/zethus-backend:2ce74c145afc62296cb0ec492bda7386bee10c78
-          command: ["sh", "-c", "alembic upgrade head && python scripts/load_context.py"]
+          command:
+            - sh
+            - -c
+            - |
+              alembic upgrade head &&
+              ZETHUS_DATA_DIR=data/zethus python scripts/load_context.py &&
+              ZETHUS_DATA_DIR=data/todo python scripts/load_context.py
           env:
             - name: POSTGRES_PASSWORD
               valueFrom:
@@ -29,8 +35,6 @@ spec:
                   key: POSTGRES_PASSWORD
             - name: ZETHUS_DATABASE_URL
               value: postgresql+psycopg://zethus:$(POSTGRES_PASSWORD)@zethus-postgres:5432/zethus
-            - name: ZETHUS_DATA_DIR
-              value: data/zethus
       containers:
         - name: backend
           image: ghcr.io/sapienfrom2000s/zethus-backend:2ce74c145afc62296cb0ec492bda7386bee10c78
