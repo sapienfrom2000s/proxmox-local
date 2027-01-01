@@ -5,9 +5,6 @@ resources:
   - flask/configmap.yaml
   - flask/deployment.yaml
   - flask/service.yaml
-  - locust/configmap.yaml
-  - locust/deployment.yaml
-  - locust/service.yaml
   - redis/deployment.yaml
   - redis/service.yaml
 
