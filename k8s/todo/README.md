@@ -1,35 +1,10 @@
-# Todo API
+# Todo app
 
-Flask REST API backed by Redis. Deployed to Kubernetes via ArgoCD.
+A web page, a Flask API, Postgres and Redis. Deployed to Kubernetes via ArgoCD.
 
 ## Architecture
 
 ```
-                          ╭──────────────────────────────────────────────╮
-                          │              Kubernetes Cluster              │
-                          │                                              │
-  ╭────────╮   ╭────────╮ │ ╭────────────╮                               │
-  │        │──▶│MetalLB │─┼▶│ Flask API  │                               │
-  │  User  │   │   LB   │ │ │  Service   │                               │
-  │        │◀──│        │◀┼─│ (LoadBal)  │                               │
-  ╰────────╯   ╰────────╯ │ ╰─────┬──────╯                               │
-                          │       │                                      │
-                          │       ▼                                      │
-                          │ ╭────────────╮   ╭───────────╮               │
-                          │ │ Flask API  │──▶│   Redis   │               │
-                          │ │    Pod     │   │  Service  │               │
-                          │ ╰────────────╯   │(ClusterIP)│               │
-                          │                  ╰─────┬─────╯               │
-                          │                        │                     │
-                          │                        ▼                     │
-                          │                  ╭───────────╮               │
-                          │                  │   Redis   │               │
-                          │                  │    Pod    │               │
-                          │                  ╰───────────╯               │
-                          ╰──────────────────────────────────────────────╯
-
-        ╭──────────╮   ╭──────────╮
-        │  GitHub  │◀─▶│  ArgoCD  │   GitOps: git push = deploy
-        │   Repo   │   ╰──────────╯
-        ╰──────────╯
+  Browser ──▶ todo-web ──▶ todo-api ──▶ todo-postgres  (saves the to-dos)
+              (nginx)      (Flask)  └─▶ redis          (copy of the list, 10 seconds)
 ```

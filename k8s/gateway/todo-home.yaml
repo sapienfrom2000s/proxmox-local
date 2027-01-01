@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: todo-api
+  name: todo
   namespace: gateway
 spec:
   parentRefs:
@@ -11,6 +11,6 @@ spec:
     - "todo.home"
   rules:
     - backendRefs:
-        - name: todo-api
+        - name: todo-web
           namespace: todo
           port: 80

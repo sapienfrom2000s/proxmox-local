@@ -5,3 +5,4 @@ metadata:
   namespace: todo
 data:
   REDIS_URL: "redis://redis:6379/0"
+  DATABASE_URL: "postgresql://postgres@todo-postgres:5432/postgres"

@@ -87,3 +87,12 @@ def test_delete_todo(client):
 def test_delete_todo_not_found(client):
     r = client.delete("/todos/nonexistent")
     assert r.status_code == 404
+
+
+def test_list_is_fresh_after_each_change(client):
+    tid = client.post("/todos", json={"title": "Buy milk"}).get_json()["id"]
+    assert client.get("/todos").get_json()[0]["title"] == "Buy milk"
+    client.put(f"/todos/{tid}", json={"title": "Buy eggs"})
+    assert client.get("/todos").get_json()[0]["title"] == "Buy eggs"
+    client.delete(f"/todos/{tid}")
+    assert client.get("/todos").get_json() == []

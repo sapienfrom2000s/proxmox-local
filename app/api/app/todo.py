@@ -1,6 +1,5 @@
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
-import json
 import uuid
 
 
@@ -12,14 +11,3 @@ class Todo:
     created_at: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
-
-    @property
-    def redis_key(self) -> str:
-        return f"todo:{self.id}"
-
-    def to_json(self) -> str:
-        return json.dumps(asdict(self))
-
-    @classmethod
-    def from_json(cls, data: str) -> "Todo":
-        return cls(**json.loads(data))

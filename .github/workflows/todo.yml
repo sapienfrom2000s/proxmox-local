@@ -1,0 +1,52 @@
+name: todo
+
+on:
+  pull_request:
+    paths: ["app/**"]
+  push:
+    branches: [main]
+    paths: ["app/**"]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        ports: ["5432:5432"]
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
+    defaults:
+      run:
+        working-directory: app/api
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --no-project --with-requirements requirements.txt python -m pytest
+
+  images:
+    needs: tests
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      API: ghcr.io/sapienfrom2000s/todo-api:${{ github.sha }}
+      WEB: ghcr.io/sapienfrom2000s/todo-web:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker build -t "$API" app/api
+      - run: docker build -t "$WEB" app/web
+      - run: docker push "$API"
+      - run: docker push "$WEB"
+      # ArgoCD deploys the version that is written in these files.
+      - run: |
+          sed -i -E "s#image: .*/todo-api:.*#image: $API#" k8s/todo/flask/deployment.yaml
+          sed -i -E "s#image: .*/todo-web:.*#image: $WEB#" k8s/todo/web/deployment.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Deploy todo $GITHUB_SHA"
+          git push

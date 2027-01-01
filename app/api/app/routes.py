@@ -1,9 +1,16 @@
 from dataclasses import asdict
+import json
 from flask import Blueprint, request, jsonify, abort
+from app.db import get_db
 from app.redis import get_redis
 from app.todo import Todo
 
 api = Blueprint("api", __name__)
+
+# Redis keeps a copy of the whole list. Each change deletes the copy.
+LIST_KEY = "todos"
+# Two requests at the same time can leave an old copy, so it lives only a short time.
+LIST_SECONDS = 10
 
 
 @api.route("/health")
@@ -14,47 +21,60 @@ def health():
 @api.route("/todos", methods=["POST"])
 def create_todo():
     data = request.get_json()
-    if not data or "title" not in data:
+    if not data or not data.get("title"):
         abort(400, description="title is required")
-    todo = Todo(title=data["title"])
-    get_redis().set(todo.redis_key, todo.to_json())
-    return jsonify(asdict(todo)), 201
+    todo = asdict(Todo(title=data["title"]))
+    with get_db() as db:
+        db.execute(
+            "INSERT INTO todos (id, title, done, created_at)"
+            " VALUES (%(id)s, %(title)s, %(done)s, %(created_at)s)",
+            todo,
+        )
+        get_redis().delete(LIST_KEY)
+    return jsonify(todo), 201
 
 
 @api.route("/todos", methods=["GET"])
 def list_todos():
-    redis = get_redis()
-    keys = redis.keys("todo:*")
-    todos = [Todo.from_json(redis.get(k)) for k in keys]
-    return jsonify([asdict(t) for t in todos])
+    cached = get_redis().get(LIST_KEY)
+    if cached:
+        return jsonify(json.loads(cached))
+    with get_db() as db:
+        todos = db.execute("SELECT * FROM todos ORDER BY created_at").fetchall()
+    get_redis().set(LIST_KEY, json.dumps(todos), ex=LIST_SECONDS)
+    return jsonify(todos)
 
 
 @api.route("/todos/<id>", methods=["GET"])
 def get_todo(id):
-    data = get_redis().get(f"todo:{id}")
-    if not data:
+    with get_db() as db:
+        todo = db.execute("SELECT * FROM todos WHERE id = %s", [id]).fetchone()
+    if not todo:
         abort(404)
-    return jsonify(asdict(Todo.from_json(data)))
+    return jsonify(todo)
 
 
 @api.route("/todos/<id>", methods=["PUT"])
 def update_todo(id):
-    redis = get_redis()
-    key = f"todo:{id}"
-    if not redis.get(key):
-        abort(404)
     data = request.get_json()
-    if not data or "title" not in data:
+    if not data or not data.get("title"):
         abort(400, description="title is required")
-    todo = Todo(id=id, title=data["title"], done=data.get("done", False))
-    redis.set(key, todo.to_json())
-    return jsonify(asdict(todo))
+    with get_db() as db:
+        todo = db.execute(
+            "UPDATE todos SET title = %s, done = %s WHERE id = %s RETURNING *",
+            [data["title"], data.get("done", False), id],
+        ).fetchone()
+        get_redis().delete(LIST_KEY)
+    if not todo:
+        abort(404)
+    return jsonify(todo)
 
 
 @api.route("/todos/<id>", methods=["DELETE"])
 def delete_todo(id):
-    redis = get_redis()
-    key = f"todo:{id}"
-    if not redis.delete(key):
+    with get_db() as db:
+        deleted = db.execute("DELETE FROM todos WHERE id = %s", [id]).rowcount
+        get_redis().delete(LIST_KEY)
+    if not deleted:
         abort(404)
     return "", 204

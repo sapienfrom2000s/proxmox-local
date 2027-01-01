@@ -15,9 +15,16 @@ spec:
       labels:
         app: todo-api
     spec:
+      initContainers:
+        - name: create-table
+          image: ghcr.io/sapienfrom2000s/todo-api:not-built-yet
+          command: ["python", "create_table.py"]
+          envFrom:
+            - configMapRef:
+                name: todo-api-config
       containers:
         - name: todo-api
-          image: threepapertrail/todo-api:cc3fcd3
+          image: ghcr.io/sapienfrom2000s/todo-api:not-built-yet
           ports:
             - containerPort: 5000
           envFrom:
