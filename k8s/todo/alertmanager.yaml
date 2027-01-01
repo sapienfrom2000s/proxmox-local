@@ -1,0 +1,24 @@
+# Sends the alerts of the todo namespace to Zethus.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: todo
+  namespace: todo
+spec:
+  route:
+    receiver: zethus
+    # Only our own alerts. The built-in alerts have another name in this label, or no label.
+    matchers:
+      - name: service
+        matchType: "=~"
+        value: todo-.+|redis
+  receivers:
+    - name: zethus
+      webhookConfigs:
+        - url: http://zethus-backend.zethus:8080/webhook/alertmanager
+          sendResolved: false
+          httpConfig:
+            authorization:
+              credentials:
+                name: zethus-webhook
+                key: ZETHUS_WEBHOOK_TOKEN

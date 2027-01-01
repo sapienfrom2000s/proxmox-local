@@ -1,4 +1,4 @@
-# Sends the alerts of Zethus and of the to-do app to Zethus.
+# Sends the alerts of the zethus namespace to Zethus.
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: AlertmanagerConfig
 metadata:
@@ -11,7 +11,7 @@ spec:
     matchers:
       - name: service
         matchType: "=~"
-        value: zethus-.+|todo-.+|redis
+        value: zethus-.+
   receivers:
     - name: zethus
       webhookConfigs:
