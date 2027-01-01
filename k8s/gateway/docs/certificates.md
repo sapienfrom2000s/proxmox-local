@@ -31,7 +31,7 @@ the leaf was issued by a trusted authority.
        │ contains:
        │  - its own public key
        │  - the signature from home-ca
-       │  - SANs: *.home, home, grafana.home
+       │  - SANs: *.home, home, todo.home
        │
        │ served during TLS handshake
        ▼
@@ -52,7 +52,7 @@ A single certificate covers all `*.home` services:
   │ dnsNames:                                │
   │   - "*.home"                             │
   │   - "home"                               │
-  │   - "grafana.home" ← explicit entry      │
+  │   - "todo.home"    ← explicit entry     │
   │ issuerRef: ca-issuer (ClusterIssuer)     │
   └──────────────────────────────────────────┘
 ```
@@ -64,9 +64,9 @@ and auto-renews it. The Gateway references this Secret for TLS.
 
 ## Why explicit hostnames
 
-The wildcard `*.home` should match `grafana.home` per RFC 6125, but some clients
+The wildcard `*.home` should match `todo.home` per RFC 6125, but some clients
 (Safari, curl with SecureTransport) reject wildcard matching. Adding explicit
-entries like `grafana.home` avoids this.
+entries like `todo.home` avoids this.
 
 ---
 
@@ -79,7 +79,7 @@ entries like `grafana.home` avoids this.
        ▼
   home-wildcard (*.home)
        │
-       ├── grafana.home
+       ├── todo.home
        ├── dashboard.home
        └── any *.home service
 ```

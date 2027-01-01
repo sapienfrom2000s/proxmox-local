@@ -63,13 +63,13 @@ LoadBalancer Service with a MetalLB IP.
 Routing rules: which hostname maps to which backend service.
 
 ```
-  HTTPRoute (grafana)
+  HTTPRoute (todo-api)
   ┌──────────────────────────────────────────┐
   │ parentRef: home-gateway                  │
-  │ hostname: "grafana.home"                 │
+  │ hostname: "todo.home"                    │
   │ backendRef:                              │
-  │   name: kube-prometheus-stack-grafana    │
-  │   namespace: observability               │
+  │   name: todo-api                         │
+  │   namespace: todo                        │
   │   port: 80                               │
   └──────────────────────────────────────────┘
 ```
@@ -83,11 +83,11 @@ Required when an HTTPRoute references a service in a different namespace.
 Without it, the gateway controller blocks the cross-namespace reference.
 
 ```
-  HTTPRoute (gateway ns) ──references──► Service (observability ns)
+  HTTPRoute (gateway ns) ──references──► Service (todo ns)
                      │                       │
                      │   ReferenceGrant      │
                      └───── allows this ─────┘
-                        (lives in observability ns)
+                        (lives in todo ns)
 ```
 
 ---
@@ -101,7 +101,7 @@ dnsmasq on the Proxmox host (192.168.1.9) resolves `*.home` addresses:
   ┌──────────────────────────────────────────────┐
   │ address=/nginx.home/192.168.1.200            │
   │ address=/argocd.home/192.168.1.201           │
-  │ address=/grafana.home/192.168.1.203          │
+  │ address=/todo.home/192.168.1.203             │
   └──────────────────────────────────────────────┘
 ```
 

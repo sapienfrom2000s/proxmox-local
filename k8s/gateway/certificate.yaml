@@ -11,6 +11,7 @@ spec:
   dnsNames:
     - "*.home"
     - "home"
+    - "todo.home"
     - "grafana.home"
     - "zethus.home"
   issuerRef:
