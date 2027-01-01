@@ -1,12 +1,26 @@
-name: todo-api image
+name: todo-api
 
 on:
+  pull_request:
+    paths: ["app/api/**"]
   push:
     branches: [main]
     paths: ["app/api/**"]
 
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/api
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --no-project --with-requirements requirements.txt python -m pytest
+
   image:
+    needs: tests
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
