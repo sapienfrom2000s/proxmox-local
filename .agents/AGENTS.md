@@ -42,6 +42,14 @@ for the full knowledge system rules and structure.
 - **Use ASCII Diagrams**: Always use ASCII art/diagrams instead of Mermaid for
   visual representation.
 
+## Keep It Simple
+
+- **Always pick the simplest solution**: This is for everything: code,
+  Kubernetes files, settings, docs and explanations. When two ways work, pick
+  the one with fewer parts that is easier to understand.
+- **Do not add a complicated fix on your own**: If the simple way has a
+  problem, tell the user and let them decide.
+
 ## Commit Discipline
 
 - **Never commit without asking first.** Stage changes (`git add`) for review,

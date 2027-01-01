@@ -1,0 +1,17 @@
+# Copies only the webhook token of Zethus from Doppler to the todo namespace.
+apiVersion: secrets.doppler.com/v1alpha1
+kind: DopplerSecret
+metadata:
+  name: todo-zethus-webhook
+  # Only from this namespace can the operator use other namespaces.
+  namespace: doppler-operator-system
+spec:
+  tokenSecret:
+    name: doppler-token
+    namespace: zethus
+  secrets:
+    - ZETHUS_WEBHOOK_TOKEN
+  managedSecret:
+    name: zethus-webhook
+    namespace: todo
+    type: Opaque

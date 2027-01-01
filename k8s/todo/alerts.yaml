@@ -1,0 +1,44 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: todo
+  namespace: todo
+  labels:
+    # Prometheus reads only the rules that have this label.
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: todo
+      rules:
+        - alert: TodoWebDown
+          expr: kube_deployment_status_replicas_available{namespace="todo", deployment="todo-web"} == 0
+          for: 2m
+          labels:
+            service: todo-web
+            severity: critical
+          annotations:
+            description: No todo-web pod has been available for 2 minutes.
+        - alert: TodoApiDown
+          expr: kube_deployment_status_replicas_available{namespace="todo", deployment="todo-api"} == 0
+          for: 2m
+          labels:
+            service: todo-api
+            severity: critical
+          annotations:
+            description: No todo-api pod has been available for 2 minutes.
+        - alert: TodoPostgresDown
+          expr: kube_statefulset_status_replicas_ready{namespace="todo", statefulset="todo-postgres"} == 0
+          for: 2m
+          labels:
+            service: todo-postgres
+            severity: critical
+          annotations:
+            description: No todo-postgres pod has been ready for 2 minutes.
+        - alert: TodoRedisDown
+          expr: kube_deployment_status_replicas_available{namespace="todo", deployment="redis"} == 0
+          for: 2m
+          labels:
+            service: redis
+            severity: critical
+          annotations:
+            description: No redis pod has been available for 2 minutes.
