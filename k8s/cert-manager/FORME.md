@@ -85,7 +85,7 @@ scenes.
 
 ## Wildcard certificate for all services
 
-Instead of creating a separate certificate for every service (grafana.home,
+Instead of creating a separate certificate for every service (todo.home,
 dashboard.home, etc.), you can create one wildcard certificate that covers them
 all.
 

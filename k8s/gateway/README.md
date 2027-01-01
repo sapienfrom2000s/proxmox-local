@@ -7,11 +7,11 @@ TLS termination and hostname-based routing for all homelab services.
 ![Path from the Mac to Grafana](../../images/request-flow.svg)
 
 ```
-  Browser: https://grafana.home
+  Browser: https://todo.home
        │
        ▼
   DNS (dnsmasq on .9)
-       │  resolves grafana.home → 192.168.1.203
+       │  resolves todo.home → 192.168.1.203
        ▼
   MetalLB (LoadBalancer IP: 192.168.1.203)
        │
@@ -19,14 +19,14 @@ TLS termination and hostname-based routing for all homelab services.
   Envoy Proxy pod
        │  1. TLS handshake using home-tls cert
        │  2. client verifies cert against home-ca (root CA)
-       │  3. reads hostname from SNI: "grafana.home"
-       │  4. matches HTTPRoute for "grafana.home"
+       │  3. reads hostname from SNI: "todo.home"
+       │  4. matches HTTPRoute for "todo.home"
        │  5. checks ReferenceGrant (cross-namespace OK)
-       │  6. forwards to kube-prometheus-stack-grafana.observability:80
+       │  6. forwards to todo-api.todo:80
        ▼
-  ┌────────────────────────────┐
-  │ Grafana (observability ns) │
-  └────────────────────────────┘
+  ┌────────────────────┐
+  │ todo-api (todo ns) │
+  └────────────────────┘
 ```
 
 For detailed explanations, see:
@@ -64,8 +64,8 @@ kubectl apply -f gateway/gatewayclass.yaml
 kubectl apply -f gateway/namespace.yaml
 kubectl apply -f gateway/certificate.yaml
 kubectl apply -f gateway/gateway.yaml
-kubectl apply -f gateway/reference-grant-observability.yaml
-kubectl apply -f gateway/grafana-home.yaml
+kubectl apply -f gateway/reference-grant-todo.yaml
+kubectl apply -f gateway/todo-home.yaml
 ```
 
 ## Adding a new service
@@ -89,6 +89,6 @@ k8s/gateway/
 ├── namespace.yaml            # Gateway namespace
 ├── certificate.yaml          # Wildcard cert for *.home
 ├── gateway.yaml              # Gateway listener
-├── reference-grant-observability.yaml # Cross-namespace routing permission
-└── grafana-home.yaml         # HTTPRoute for grafana.home
+├── reference-grant-todo.yaml # Cross-namespace routing permission
+└── todo-home.yaml            # HTTPRoute for todo.home
 ```
