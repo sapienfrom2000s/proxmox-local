@@ -18,7 +18,7 @@ spec:
       containers:
         - name: todo-web
           # The workflow writes the real version here after the first build.
-          image: ghcr.io/sapienfrom2000s/todo-web:not-built-yet
+          image: ghcr.io/sapienfrom2000s/todo-web:24dadf92384520a83383c789a9c87f0c40461818
           ports:
             - containerPort: 80
           readinessProbe:
