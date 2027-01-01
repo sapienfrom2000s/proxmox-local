@@ -2,10 +2,10 @@ name: todo
 
 on:
   pull_request:
-    paths: ["app/**"]
+    paths: ["app/todo/**"]
   push:
     branches: [main]
-    paths: ["app/**"]
+    paths: ["app/todo/**"]
 
 jobs:
   tests:
@@ -19,7 +19,7 @@ jobs:
         options: --health-cmd pg_isready --health-interval 2s --health-retries 30
     defaults:
       run:
-        working-directory: app/api
+        working-directory: app/todo/api
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2
@@ -38,8 +38,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - run: docker build -t "$API" app/api
-      - run: docker build -t "$WEB" app/web
+      - run: docker build -t "$API" app/todo/api
+      - run: docker build -t "$WEB" app/todo/web
       - run: docker push "$API"
       - run: docker push "$WEB"
       # ArgoCD deploys the version that is written in these files.
