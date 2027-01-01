@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
 metadata:
-  name: allow-todo-api
+  name: allow-gateway
   namespace: todo
 spec:
   from:
@@ -11,3 +11,4 @@ spec:
   to:
     - group: ""
       kind: Service
+      name: todo-web
