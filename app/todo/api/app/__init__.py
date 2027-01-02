@@ -1,5 +1,4 @@
 from flask import Flask, jsonify
-from flask_cors import CORS
 from config import Config
 from app.redis import init_redis
 
@@ -12,7 +11,6 @@ def create_app(config=None):
         app.config.from_object(Config)
 
     init_redis(app)
-    CORS(app)
 
     from app.routes import api
     app.register_blueprint(api)
