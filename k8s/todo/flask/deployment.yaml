@@ -17,14 +17,14 @@ spec:
     spec:
       initContainers:
         - name: create-table
-          image: ghcr.io/sapienfrom2000s/todo-api:a84cf6ac1afe4138a8c14d48d9eded6fc5bd1c96
+          image: ghcr.io/sapienfrom2000s/todo-api:db363cdab316995ca902c048941c21fb615937ac
           command: ["python", "create_table.py"]
           envFrom:
             - configMapRef:
                 name: todo-api-config
       containers:
         - name: todo-api
-          image: ghcr.io/sapienfrom2000s/todo-api:a84cf6ac1afe4138a8c14d48d9eded6fc5bd1c96
+          image: ghcr.io/sapienfrom2000s/todo-api:db363cdab316995ca902c048941c21fb615937ac
           ports:
             - containerPort: 5000
           readinessProbe:
