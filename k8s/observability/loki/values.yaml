@@ -15,6 +15,18 @@ loki:
   storage:
     type: filesystem
   useTestSchema: true
+  # Loki checks the alerts from logs and sends them to Alertmanager.
+  rulerConfig:
+    storage:
+      type: local
+      local:
+        directory: /rules
+    alertmanager_url: http://kube-prometheus-stack-alertmanager:9093
+    enable_alertmanager_v2: true
+sidecar:
+  rules:
+    # Without sign-in, Loki uses the name "fake" for its only user.
+    folder: /rules/fake
 singleBinary:
   replicas: 1
   persistence:

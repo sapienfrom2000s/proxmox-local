@@ -42,3 +42,18 @@ spec:
             severity: critical
           annotations:
             description: No redis pod has been available for 2 minutes.
+        # A bad new version does not stop the old pod, so the alerts above do
+        # not see it. A crashing pod can look fine for a moment, so this looks
+        # at the last 2 minutes.
+        - alert: TodoDeployStuck
+          expr: |
+            max_over_time(kube_deployment_status_replicas_unavailable{namespace="todo"}[2m]) > 0
+            and kube_deployment_status_replicas_available{namespace="todo"} > 0
+          for: 5m
+          labels:
+            service: "{{ $labels.deployment }}"
+            severity: warning
+          annotations:
+            description: >-
+              A new {{ $labels.deployment }} pod has not been available for 5
+              minutes. An old pod is still running.

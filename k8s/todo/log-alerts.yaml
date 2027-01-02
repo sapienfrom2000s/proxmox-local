@@ -1,0 +1,24 @@
+# Alerts from logs. Loki checks them, not Prometheus.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-log-alerts
+  # Loki reads only the ConfigMaps in its own namespace, with this label.
+  namespace: observability
+  labels:
+    loki_rule: "true"
+data:
+  todo.yaml: |
+    groups:
+      - name: todo-logs
+        rules:
+          - alert: TodoApiErrors
+            expr: |
+              sum(count_over_time({namespace="todo", service="todo-api"} |~ "HTTP/1.[01]\" 5[0-9][0-9] " [5m])) >= 5
+            labels:
+              # Alertmanager uses the namespace to send it to Zethus.
+              namespace: todo
+              service: todo-api
+              severity: critical
+            annotations:
+              description: todo-api gave 5 or more server errors (HTTP 5xx) in 5 minutes.
