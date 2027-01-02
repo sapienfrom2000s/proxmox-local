@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS todos (
     id text PRIMARY KEY,
     title text NOT NULL,
     done boolean NOT NULL,
-    created_at text NOT NULL
+    created_at text NOT NULL,
+    priority integer NOT NULL DEFAULT 0
 )
 """
 
