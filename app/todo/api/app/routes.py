@@ -40,7 +40,7 @@ def list_todos():
     if cached:
         return jsonify(json.loads(cached))
     with get_db() as db:
-        todos = db.execute("SELECT * FROM todos ORDER BY priority DESC, created_at").fetchall()
+        todos = db.execute("SELECT * FROM todos ORDER BY created_at").fetchall()
     get_redis().set(LIST_KEY, json.dumps(todos), ex=LIST_SECONDS)
     return jsonify(todos)
 
