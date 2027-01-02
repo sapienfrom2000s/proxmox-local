@@ -31,9 +31,6 @@ spec:
             httpGet:
               path: /health
               port: 5000
-          resources:
-            limits:
-              memory: 32Mi
           envFrom:
             - configMapRef:
                 name: todo-api-config
