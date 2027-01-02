@@ -27,6 +27,10 @@ spec:
           image: ghcr.io/sapienfrom2000s/todo-api:24dadf92384520a83383c789a9c87f0c40461818
           ports:
             - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
           envFrom:
             - configMapRef:
                 name: todo-api-config
