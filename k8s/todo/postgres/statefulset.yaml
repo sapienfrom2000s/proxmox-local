@@ -18,7 +18,7 @@ spec:
     spec:
       # The data is on the disk of this VM.
       nodeSelector:
-        kubernetes.io/hostname: alpha
+        kubernetes.io/hostname: gamma
       containers:
         - name: postgres
           image: postgres:18
