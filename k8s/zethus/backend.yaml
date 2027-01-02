@@ -19,7 +19,7 @@ spec:
       automountServiceAccountToken: false
       initContainers:
         - name: prepare-database
-          image: ghcr.io/sapienfrom2000s/zethus-backend:f0378b827d7987d6588696d7db91c5f180a1ad16
+          image: ghcr.io/sapienfrom2000s/zethus-backend:6d3bb0dacc0fdf0eca8f748f58f33b841de6d20e
           command:
             - sh
             - -c
@@ -37,7 +37,7 @@ spec:
               value: postgresql+psycopg://zethus:$(POSTGRES_PASSWORD)@zethus-postgres:5432/zethus
       containers:
         - name: backend
-          image: ghcr.io/sapienfrom2000s/zethus-backend:f0378b827d7987d6588696d7db91c5f180a1ad16
+          image: ghcr.io/sapienfrom2000s/zethus-backend:6d3bb0dacc0fdf0eca8f748f58f33b841de6d20e
           ports:
             - containerPort: 8080
           env:
